@@ -19,6 +19,7 @@ const mapDealFromDB = (row: any): Deal => ({
   id: row.id,
   userId: row.user_id,
   customerName: row.customer_name,
+  customerPhone: row.customer_phone || '', // Handle missing legacy data
   amount: Number(row.amount),
   date: row.date,
   status: row.status
@@ -52,7 +53,7 @@ export const api = {
       is_manual_goal: user.isManualGoal,
       working_days_config: user.workingDaysConfig
     }).select().single();
-    
+
     if (error) throw error;
     return mapUserFromDB(data);
   },
@@ -88,6 +89,7 @@ export const api = {
     const { data, error } = await supabase.from('deals').insert({
       user_id: deal.userId,
       customer_name: deal.customerName,
+      customer_phone: deal.customerPhone,
       amount: deal.amount,
       date: deal.date,
       status: deal.status
@@ -100,6 +102,7 @@ export const api = {
   updateDeal: async (deal: Deal) => {
     const { data, error } = await supabase.from('deals').update({
       customer_name: deal.customerName,
+      customer_phone: deal.customerPhone,
       amount: deal.amount,
       status: deal.status
       // We generally don't update user_id or date, but we could
@@ -121,7 +124,7 @@ export const api = {
       // If no settings exist, return default
       return {
         totalMonthlyGoal: 0,
-        standardWorkingDays: [1,2,3,4,5,6],
+        standardWorkingDays: [1, 2, 3, 4, 5, 6],
         companyName: 'SalesFlow'
       };
     }

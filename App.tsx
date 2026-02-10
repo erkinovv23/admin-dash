@@ -31,7 +31,7 @@ const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAdminDashboardOpen, setIsAdminDashboardOpen] = useState(false);
 
-  // --- Initial Data Fetch ---
+  // --- Initial Data Fetch & Session Restore ---
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -43,6 +43,22 @@ const App: React.FC = () => {
         setUsers(fetchedUsers);
         setDeals(fetchedDeals);
         setAdminConfig(fetchedConfig);
+
+        // Restore session
+        const savedUserStr = localStorage.getItem('salesflow_user');
+        if (savedUserStr && !isTVMode) {
+            const savedUser = JSON.parse(savedUserStr);
+            // Verify user still exists in fetched users
+            const validUser = fetchedUsers.find(u => u.id === savedUser.id);
+            if (validUser) {
+                setCurrentUser(validUser);
+                if (validUser.role === UserRole.ADMIN) {
+                    setIsAdminDashboardOpen(true);
+                }
+            } else {
+                localStorage.removeItem('salesflow_user');
+            }
+        }
       } catch (error) {
         console.error("Failed to fetch data:", error);
       } finally {
@@ -56,6 +72,7 @@ const App: React.FC = () => {
   // --- Handlers ---
   const handleLoginSuccess = (user: User) => {
     setCurrentUser(user);
+    localStorage.setItem('salesflow_user', JSON.stringify(user));
     if (user.role === UserRole.ADMIN) {
         setIsAdminDashboardOpen(true);
     }
@@ -63,6 +80,7 @@ const App: React.FC = () => {
 
   const handleLogout = () => {
     setCurrentUser(null);
+    localStorage.removeItem('salesflow_user');
     setIsAdminDashboardOpen(false);
   };
 

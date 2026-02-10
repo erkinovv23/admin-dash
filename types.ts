@@ -13,12 +13,12 @@ export interface WorkingDaysConfig {
 export interface User {
   id: string;
   name: string;
-  phone: string; 
+  phone: string;
   password?: string; // Added for manager login
   role: UserRole;
   avatarUrl: string;
-  monthlyGoal: number; 
-  isManualGoal: boolean; 
+  monthlyGoal: number;
+  isManualGoal: boolean;
   workingDaysConfig: WorkingDaysConfig;
 }
 
@@ -34,22 +34,23 @@ export interface Deal {
   id: string;
   userId: string;
   customerName: string;
+  customerPhone: string; // Added phone number
   amount: number;
   date: string; // ISO String
   status: 'WON' | 'LEAD' | 'LOST'; // WON counts as Sale, LEAD counts as Lead
 }
 
 export interface DashboardMetrics {
-  totalIncome: number; 
-  totalSalesCount: number; 
-  totalLeads: number; 
-  conversionRate: number; 
-  
+  totalIncome: number;
+  totalSalesCount: number;
+  totalLeads: number;
+  conversionRate: number;
+
   // Goals
   monthlyGoal: number;
   weeklyGoal: number;
   dailyGoal: number;
-  
+
   // Monthly Data
   currentMonthlyIncome: number;
   monthlySalesCount: number;
@@ -67,7 +68,7 @@ export interface DashboardMetrics {
   dailySalesCount: number;
   dailyLeadsCount: number;
   dailyConversionRate: number;
-  
+
   // Remaining Calculations
   remainingMonthlyAmount: number;
   remainingMonthlyPercent: number;
